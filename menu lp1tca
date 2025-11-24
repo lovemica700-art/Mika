@@ -1,0 +1,147 @@
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.BufferedReader;
+
+public class Menu {
+
+    // Função para detectar a tecla pressionada
+    public static char getKeyPress() throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        return (char) reader.read();
+    }
+
+    // Função para limpar o console
+    public static void limparConsole() {
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
+    // Função para mover o cursor para uma posição específica no terminal
+    public static void gotoXY(int linha, int coluna) {
+        char escCode = 0x1B;
+        System.out.print(String.format("%c[%d;%df", escCode, linha, coluna));
+    }
+
+    // Função para definir a cor do texto
+    public static void setColor(int cor) {
+        String s = "[0m"; // Cor padrão (branco)
+        switch (cor) {
+           
+            case 0: s = "[35m"; break; // Magenta
+            case 1: s = "[97m"; break; // Branco
+        }
+        System.out.print((char) 27 + s);
+    }
+
+    // Função para atualizar o menu
+    public static void atualizarMenu(int opcaoSelecionada, String[] opcoes) {
+        limparConsole();
+        System.out.println();
+        System.out.println("╔═════════════════════╗");
+        System.out.println("║    Menu Principal   ║");
+        System.out.println("╠═════════════════════╣");
+        for (int i = 0; i < opcoes.length; i++) {
+            if (i == opcaoSelecionada) {
+                System.out.print("║> ");
+                setColor(0);  // Cor rosa para a opção selecionada
+                System.out.print(opcoes[i]);
+                setColor(1);  // Cor branca para o texto normal
+                System.out.println("  ║");
+            } else {
+                System.out.println("║  " + opcoes[i] + "  ║");
+            }
+        }
+        System.out.println("╚═════════════════════╝");
+        System.out.println();
+        System.out.println("Use W/S para navegar e ENTER para selecionar. ESC para sair.");
+    }
+
+    // Função para executar a ação de acordo com a opção selecionada
+    public static void executarAcaoMenu(int opcaoSelecionada) {
+        limparConsole();
+        switch (opcaoSelecionada) {
+            case 0:
+                System.out.println("\n\nIniciar jogo selecionado.\n\n");
+                break;
+            case 1:
+                System.out.println("\n\nCarregar jogo selecionado.\n\n");
+                break;
+            case 2:
+                System.out.println("\n\nConfigurações selecionado.\n\n");
+                break;
+            case 3:
+                System.out.println("\n\nAjuda selecionado.\n\n");
+                break;
+            case 4:
+                System.out.println("\n\nSobre selecionado.\n\n");
+                break;
+            default:
+                System.out.println("\n\nOpção inválida.\n\n");
+                break;
+        }
+        System.out.println("Pressione uma tecla para continuar...");
+        try {
+            getKeyPress(); // Fica aguardando até que uma tecla seja pressionada
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        limparConsole();
+    }
+
+    // Função principal para executar o menu
+    public static void main(String[] args) {
+        String[] opcoes = {
+            "Iniciar jogo     ",
+            "Carregar jogo    ",
+            "Configurações    ",
+            "Ajuda            ",
+            "Sobre            ",
+        };
+
+        int opcaoSelecionada = 0;
+        atualizarMenu(opcaoSelecionada, opcoes);
+
+        while (true) {
+            try {
+                char tecla = getKeyPress();  // Aguarda a tecla pressionada
+
+                switch (tecla) {
+                    case 'w':
+                    case 'W':
+                        opcaoSelecionada--;
+                        if (opcaoSelecionada < 0) {
+                            opcaoSelecionada = opcoes.length - 1;
+                        }
+                        atualizarMenu(opcaoSelecionada, opcoes);
+                        break;
+
+                    case 's':
+                    case 'S':
+                        opcaoSelecionada++;
+                        if (opcaoSelecionada >= opcoes.length) {
+                            opcaoSelecionada = 0;
+                        }
+                        atualizarMenu(opcaoSelecionada, opcoes);
+                        break;
+
+                    case 13: // Código ASCII para ENTER
+                        executarAcaoMenu(opcaoSelecionada);
+                        atualizarMenu(opcaoSelecionada, opcoes);
+                        break;
+
+                    case 27: // Código ASCII para ESC
+                        System.out.println("Saindo...");
+                        return; // Sai do loop e termina o programa
+
+                    default:
+                        break;  // Ignora outras teclas
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+}
+
