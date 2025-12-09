@@ -5,14 +5,22 @@
 
 2- imprimir questões
     FEITO
+
 3- verificar resultado
     FEITO
-4-implementar variavel para nomear o jogador
 
-5- implementar codigo do professor
+4- implementar codigo do professor
 
-6- verificação do codigo
+5- verificação do codigo
  */
+
+/*DESCRIÇÃO DO PROJETO
+    OBJETIVO PRINCIPAL
+        ajudar os estudantes de LP1 entender o que é Java (básica) e o que é alguns dos códigos
+
+*/
+
+
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -165,20 +173,7 @@ public class Fim_Da_Linha{
             }
             int escolha;
 
-            //DO-WHILE para validar resposta
-
-            do {
-                imprimir("\n Digite o número da alternativa escolhida:");
-
-             while (!LER.hasNextInt()){
-                imprimir("Digite apenas número!");
-                LER.next();
-             }
-
-             escolha = LER.nextInt();
-
-            } while(escolha == 1 || escolha == 3);
-
+           
             // Resposta correta
             int respostaCorreta = Integer.parseInt(questionario[i][5]);
 
@@ -201,7 +196,7 @@ public class Fim_Da_Linha{
             imprimir("Quantidade de acertos: "+acertos);
             imprimir("");
             imprimir("Quantidade de erros: " +erros);
-
+        }
             
        
 
@@ -213,6 +208,7 @@ public class Fim_Da_Linha{
         System.out.println(txt);
     }
 
+   
 }
 
     
@@ -230,27 +226,4 @@ public class Fim_Da_Linha{
     ##Pergunatas sobre Java:
     https://www.rocketseat.com.br/blog/artigos/post/como-comecar-aprender-java-guia-iniciantes
 
-    ##Inteligência Artificia
-    https://www.alura.com.br/artigos/tipos-inteligencia-artificial-ia?utm_term=&utm_campaign=topo-aon-search-gg-dsa-artigos_conteudos&utm_source=google&utm_medium=cpc&campaign_id=11384329873_165988188187_703829443101&utm_id=11384329873_165988188187_703829443101&hsa_acc=7964138385&hsa_cam=topo-aon-search-gg-dsa-artigos_conteudos&hsa_grp=165988188187&hsa_ad=703829443101&hsa_src=g&hsa_tgt=dsa-2276348409503&hsa_kw=&hsa_mt=&hsa_net=google&hsa_ver=3&gad_source=1&gad_campaignid=11384329873&gbraid=0AAAAADpqZIBBGCmsgmpkkJphY4wZDDB6q&gclid=CjwKCAjw0sfHBhB6EiwAQtv5qV7HtXNMO92J7m6sVL340ULdPQsbdAzf0VceUTTLOXhW4z2A7vsn-RoCItcQAvD_BwE
-    ##LIVRO ESTUDADO : Inteligência Artificia Uma abordagem de Apredizado de Máquina.
-
-    ##Sistemas Operacionais
-
-
-    ##Engenharia de software
-
-
-    ##Robótica
-
-
-    ##Aplicativos
-
-
-
-    ##Hacker
-
-    
-
-
-
-     */
+   
