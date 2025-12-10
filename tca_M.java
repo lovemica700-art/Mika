@@ -8,10 +8,11 @@
 3- verificar resultado
     FEITO
 4-implementar variavel para nomear o jogador
-
+    FEITO
 5- implementar codigo do professor
-
+    FEITO
 6- verificação do codigo
+    FEITO
  */
 
 import java.io.BufferedReader;
